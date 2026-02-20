@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - StreamFlix</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+  <div class="auth-bg"></div>
+
+  <header class="auth-header">
+    <a href="login.html" class="logo">StreamFlix</a>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <h1>Sign In</h1>
+      <p class="auth-subtitle">Welcome back. Sign in to continue.</p>
+
+      <div id="authMessage" class="auth-message" role="alert" aria-live="polite"></div>
+
+      <form id="loginForm" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+          <span class="field-error" id="emailError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Your password" autocomplete="current-password" required>
+          <span class="field-error" id="passwordError"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Login</button>
+      </form>
+
+      <p class="auth-footer">
+        New to StreamFlix? <a href="signup.html">Sign up now</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script>
+    // Login page logic
+    (function () {
+      var form = document.getElementById('loginForm');
+      var messageEl = document.getElementById('authMessage');
+
+      function showMessage(text, isError) {
+        messageEl.textContent = text;
+        messageEl.className = 'auth-message ' + (isError ? 'error' : 'success');
+        messageEl.style.display = text ? 'block' : 'none';
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        var email = document.getElementById('email').value.trim();
+        var password = document.getElementById('password').value;
+
+        document.getElementById('emailError').textContent = '';
+        document.getElementById('passwordError').textContent = '';
+        showMessage('');
+
+        if (!email) {
+          document.getElementById('emailError').textContent = 'Email is required.';
+          return;
+        }
+        if (!password) {
+          document.getElementById('passwordError').textContent = 'Password is required.';
+          return;
+        }
+
+        if (Auth.validateCredentials(email, password)) {
+          Auth.setSession(email);
+          showMessage('Login successful! Redirecting...', false);
+          setTimeout(function () {
+            window.location.href = 'movies.html';
+          }, 800);
+        } else {
+          showMessage('Invalid email or password. Please try again.', true);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

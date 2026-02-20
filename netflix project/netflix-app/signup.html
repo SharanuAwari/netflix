@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - StreamFlix</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+  <div class="auth-bg"></div>
+
+  <header class="auth-header">
+    <a href="login.html" class="logo">StreamFlix</a>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <h1>Create Account</h1>
+      <p class="auth-subtitle">Start watching your favorite movies today.</p>
+
+      <!-- Success/Error message area -->
+      <div id="authMessage" class="auth-message" role="alert" aria-live="polite"></div>
+
+      <form id="signupForm" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your full name" autocomplete="name" required>
+          <span class="field-error" id="nameError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+          <span class="field-error" id="emailError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Min 6 characters" autocomplete="new-password" required minlength="6">
+          <span class="field-error" id="passwordError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter password" autocomplete="new-password" required>
+          <span class="field-error" id="confirmPasswordError"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Sign Up</button>
+      </form>
+
+      <p class="auth-footer">
+        Already have an account? <a href="login.html">Log in</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script>
+    // Signup page logic
+    (function () {
+      const form = document.getElementById('signupForm');
+      const messageEl = document.getElementById('authMessage');
+      const fieldErrors = {
+        name: document.getElementById('nameError'),
+        email: document.getElementById('emailError'),
+        password: document.getElementById('passwordError'),
+        confirmPassword: document.getElementById('confirmPasswordError')
+      };
+
+      function showMessage(text, isError) {
+        messageEl.textContent = text;
+        messageEl.className = 'auth-message ' + (isError ? 'error' : 'success');
+        messageEl.style.display = text ? 'block' : 'none';
+      }
+
+      function showFieldError(field, text) {
+        fieldErrors[field].textContent = text || '';
+      }
+
+      function clearFieldErrors() {
+        Object.keys(fieldErrors).forEach(function (key) {
+          fieldErrors[key].textContent = '';
+        });
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        showMessage('');
+        clearFieldErrors();
+
+        var name = document.getElementById('name').value.trim();
+        var email = document.getElementById('email').value.trim();
+        var password = document.getElementById('password').value;
+        var confirmPassword = document.getElementById('confirmPassword').value;
+
+        // Validate empty fields
+        if (!name) {
+          showFieldError('name', 'Name is required.');
+          return;
+        }
+        if (!email) {
+          showFieldError('email', 'Email is required.');
+          return;
+        }
+        if (!password) {
+          showFieldError('password', 'Password is required.');
+          return;
+        }
+        if (!confirmPassword) {
+          showFieldError('confirmPassword', 'Please confirm your password.');
+          return;
+        }
+
+        // Validate password length
+        if (password.length < 6) {
+          showFieldError('password', 'Password must be at least 6 characters.');
+          return;
+        }
+
+        // Validate password match
+        if (password !== confirmPassword) {
+          showFieldError('confirmPassword', 'Passwords do not match.');
+          return;
+        }
+
+        // Check if email already registered (localStorage)
+        var users = Auth.getUsers();
+        if (users.some(function (u) { return u.email.toLowerCase() === email.toLowerCase(); })) {
+          showMessage('An account with this email already exists. Please log in.', true);
+          return;
+        }
+
+        // Store user and redirect
+        Auth.register({ name: name, email: email, password: password });
+        showMessage('Account created successfully! Redirecting to login...', false);
+        setTimeout(function () {
+          window.location.href = 'login.html';
+        }, 1500);
+      });
+    })();
+  </script>
+</body>
+</html>

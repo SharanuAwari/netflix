@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movies - StreamFlix</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="movies-page">
+  <!-- Auth check: redirect to login if not logged in (handled in movies.js) -->
+
+  <nav class="navbar" id="navbar">
+    <a href="movies.html" class="logo">StreamFlix</a>
+    <div class="nav-links">
+      <a href="movies.html">Movies</a>
+      <button type="button" class="btn-logout" id="logoutBtn">Logout</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1>Discover Movies</h1>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search movies (e.g. avengers)" aria-label="Search movies">
+      <button type="button" class="btn btn-primary" id="searchBtn">Search</button>
+    </div>
+  </section>
+
+  <div class="movies-container">
+    <!-- Loading state -->
+    <div id="loadingEl" class="loading" style="display: none;">
+      <div class="loading-spinner" aria-hidden="true"></div>
+      <p>Loading movies...</p>
+    </div>
+
+    <!-- Error state -->
+    <div id="errorEl" class="error-message" style="display: none;" role="alert"></div>
+
+    <!-- Movies grid (populated by JS) -->
+    <div id="moviesGrid" class="movies-grid"></div>
+  </div>
+
+  <!-- Modal for movie details -->
+  <div id="modalOverlay" class="modal-overlay" aria-hidden="true">
+    <div class="modal">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div class="modal-poster-wrap">
+        <img id="modalPoster" class="modal-poster" src="" alt="">
+      </div>
+      <div class="modal-content">
+        <h2 id="modalTitle"></h2>
+        <p id="modalMeta" class="modal-meta"></p>
+        <p id="modalPlot"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/movies.js"></script>
+</body>
+</html>
